@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block titulo %}Agregar producto | Punto y Papel{% endblock %}
+{% block contenido %}<section class="formulario-contenedor"><h1>Agregar producto</h1><form method="POST" class="formulario">
+<label>Nombre del producto</label><input type="text" name="nombre" required><label>Categoría</label><input type="text" name="categoria" required>
+<label>Descripción</label><textarea name="descripcion" required></textarea><label>Precio</label><input type="number" name="precio" min="0" step="0.01" required>
+<label>Imagen (URL)</label><input type="text" name="imagen"><button class="boton" type="submit">Guardar producto</button></form></section>{% endblock %}

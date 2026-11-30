@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420">
+<rect width="900" height="420" rx="28" fill="#e8f0ed"/>
+<circle cx="710" cy="115" r="75" fill="#ffd27d"/>
+<rect x="95" y="85" width="180" height="245" rx="15" fill="#315b70"/>
+<rect x="115" y="105" width="180" height="245" rx="15" fill="#e39a43"/>
+<path d="M155 150h100M155 185h100M155 220h75" stroke="#fffaf2" stroke-width="12" stroke-linecap="round"/>
+<path d="m430 285 120-205 32 18-120 205-55 24z" fill="#bd702c"/>
+<path d="m550 80 22-38 32 18-22 38z" fill="#315b70"/>
+<text x="350" y="355" font-family="Arial,sans-serif" font-size="42" font-weight="bold" fill="#315b70">¡Explora nuestro catálogo!</text>
+</svg>

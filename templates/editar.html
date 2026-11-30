@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block titulo %}Editar producto | Punto y Papel{% endblock %}
+{% block contenido %}<section class="formulario-contenedor"><h1>Editar producto</h1><form method="POST" class="formulario">
+<label>Nombre del producto</label><input type="text" name="nombre" value="{{ producto.nombre }}" required><label>Categoría</label><input type="text" name="categoria" value="{{ producto.categoria }}" required>
+<label>Descripción</label><textarea name="descripcion" required>{{ producto.descripcion }}</textarea><label>Precio</label><input type="number" name="precio" min="0" step="0.01" value="{{ producto.precio }}" required>
+<label>Imagen (URL)</label><input type="text" name="imagen" value="{{ producto.imagen }}"><button class="boton" type="submit">Guardar cambios</button></form></section>{% endblock %}

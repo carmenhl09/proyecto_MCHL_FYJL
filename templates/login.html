@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block titulo %}Acceso | Punto y Papel{% endblock %}
+{% block contenido %}<section class="formulario-contenedor"><h1>Acceso de administrador</h1>{% if mensaje %}<p class="mensaje">{{ mensaje }}</p>{% endif %}
+<form method="POST" class="formulario"><label>Usuario</label><input type="text" name="correo" required><label>Contraseña</label><input type="password" name="password" required>
+<button class="boton" type="submit">Iniciar sesión</button></form></section>{% endblock %}

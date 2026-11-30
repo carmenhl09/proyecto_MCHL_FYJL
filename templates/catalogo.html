@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo | Punto y Papel{% endblock %}
+{% block contenido %}
+<section class="seccion">
+    <h1>Catálogo de productos</h1>
+    <p>Busca el artículo que necesitas.</p>
+    <form action="{{ url_for('buscar') }}" method="GET" class="buscador">
+        <input type="text" name="nombre" placeholder="Buscar cuadernos, plumas, colores..." required>
+        <button type="submit">Buscar</button>
+        <a class="limpiar" href="{{ url_for('catalogo') }}">Ver todos</a>
+    </form>
+{% if mensaje %}
+<p class="mensaje">{{ mensaje }}</p>{% endif %}
+<div class="tarjetas">
+    {% for producto in productos %}<article class="tarjeta">{% if producto.imagen %}<img src="{{ producto.imagen }}" alt="{{ producto.nombre }}">{% else %}<div class="imagen-vacia">✏️</div>{% endif %}
+<div class="tarjeta-cuerpo"><span class="categoria">{{ producto.categoria }}</span><h3>{{ producto.nombre }}</h3><p>{{ producto.descripcion }}</p><strong>${{ "%.2f"|format(producto.precio) }}</strong></div></article>
+{% else %}{% if not mensaje %}<p>No hay productos disponibles todavía.</p>{% endif %}{% endfor %}</div></section>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block titulo %}Contacto | Punto y Papel{% endblock %}
+{% block contenido %}<section class="formulario-contenedor"><h1>Contáctanos</h1><p>¿Tienes alguna duda? Déjanos un mensaje.</p>{% if mensaje %}<p class="mensaje">{{ mensaje }}</p>{% endif %}
+<form method="POST" class="formulario"><label>Nombre</label><input type="text" name="nombre" required><label>Correo</label><input type="email" name="correo" required>
+<label>Mensaje</label><textarea name="mensaje" required></textarea><button class="boton" type="submit">Enviar</button></form><p class="nota">Este formulario es una demostración escolar y no envía correos.</p></section>
+<section class="seccion mapa-seccion">
+<h2>¿Dónde nos encontramos?</h2>
+<p>Ubicación de referencia: centro de Romita, Guanajuato, México.</p>
+<div class="mapa">
+<iframe title="Mapa del centro de Romita, Guanajuato"
+src="https://www.google.com/maps?q=Centro%20de%20Romita%2C%20Guanajuato%2C%20Mexico&output=embed"
+loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</div>
+<p><a href="https://www.google.com/maps/search/?api=1&query=Centro%20de%20Romita%2C%20Guanajuato%2C%20Mexico" target="_blank" rel="noopener">Abrir ubicación en Google Maps</a></p>
+</section>{% endblock %}

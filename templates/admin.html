@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block titulo %}Administración | Punto y Papel{% endblock %}
+{% block contenido %}<section class="seccion"><div class="titulo-fila"><div><h1>Administrar productos</h1><p>Agrega, modifica o elimina artículos del catálogo.</p></div><a class="boton" href="{{ url_for('agregar') }}">Agregar producto</a></div>
+<div class="tabla-contenedor"><table><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Acciones</th></tr>
+{% for producto in productos %}<tr><td>{{ producto.nombre }}</td><td>{{ producto.categoria }}</td><td>${{ "%.2f"|format(producto.precio) }}</td><td class="acciones">
+<a href="{{ url_for('editar', id=producto.id) }}">Editar</a><a href="{{ url_for('eliminar', id=producto.id) }}" onclick="return confirm('¿Eliminar este producto?')">Eliminar</a></td></tr>
+{% else %}<tr><td colspan="4">No hay productos registrados.</td></tr>{% endfor %}</table></div></section>{% endblock %}

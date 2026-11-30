@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% block titulo %}Inicio | Papeleria{% endblock %}
+{% block contenido %}<section class="portada"><div><p class="etiqueta">Papelería escolar y de oficina</p><h1>¡Dale color a tus ideas!</h1>
+<p>Encuentra cuadernos, plumas, colores y artículos para estudiar, crear y organizarte.</p><a class="boton" href="{{ url_for('catalogo') }}">Ver catálogo</a></div><div class="dibujo">📚 ✂️ 🖍️</div></section>
+<section class="seccion invitacion">
+<h2>Conoce todo lo que tenemos</h2>
+<p>Haz clic en la imagen para visitar nuestro catálogo.</p>
+<a href="{{ url_for('catalogo') }}" aria-label="Ir al catálogo de productos">
+<img class="imagen-enlace" src="{{ url_for('static', filename='img/ir_catalogo.svg') }}" alt="Imagen para entrar al catálogo">
+</a>
+<div class="listas-inicio">
+<div><h3>Lo que puedes encontrar</h3>
+<ul><li>Cuadernos y libretas</li><li>Plumas y lápices</li><li>Colores y marcadores</li><li>Material para manualidades</li></ul></div>
+<div><h3>¿Cómo comprar?</h3>
+<ol><li>Entra al catálogo.</li><li>Busca el producto que necesitas.</li><li>Consulta sus detalles en la papelería.</li></ol></div>
+</div>
+</section>
+<section class="seccion"><h2>Algunos de nuestros productos</h2><div class="tarjetas">
+{% for producto in productos[:3] %}<article class="tarjeta">{% if producto.imagen %}<img src="{{ producto.imagen }}" alt="{{ producto.nombre }}">{% else %}<div class="imagen-vacia">📒</div>{% endif %}
+<div class="tarjeta-cuerpo"><h3>{{ producto.nombre }}</h3><p>{{ producto.descripcion }}</p><strong>${{ "%.2f"|format(producto.precio) }}</strong></div></article>
+{% else %}<p>Aún no hay productos registrados.</p>{% endfor %}</div></section> 
+<section class="seccion">
+    <h2>Video promocional</h2>
+
+    <div class="video-contenedor">
+        <video controls width="20%">
+            <source src="{{ url_for('static', filename='video/papeleria.mp4') }}" type="video/mp4">
+            Tu navegador no puede reproducir este video.
+        </video>
+    </div>
+</section>
+<section class="seccion">
+    <h2>Nuestros horarios de atención</h2>
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Día</th>
+                    <th>Horario de apertura</th>
+                    <th>Horario de cierre</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Lunes a viernes</td>
+                    <td>8:00 a.m.</td>
+                    <td>7:00 p.m.</td>
+                </tr>
+
+                <tr>
+                    <td>Sábado</td>
+                    <td>9:00 a.m.</td>
+                    <td>5:00 p.m.</td>
+                </tr>
+
+                <tr>
+                    <td>Domingo</td>
+                    <td colspan="2">Cerrado</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
